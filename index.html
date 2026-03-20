@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Método Sombra — El conocimiento que te han ocultado toda la vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #080808;
+  --deep: #0d0d0d;
+  --card: #111111;
+  --red: #9b1b1b;
+  --red-hot: #c0392b;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --white: #f2ede6;
+  --gray: #888;
+  --border: #222;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+/* ======= SCROLLBAR ======= */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ======= TYPOGRAPHY ======= */
+h1, h2, h3, .display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+.bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+/* ======= UTILITY ======= */
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.container--wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.red { color: var(--red-hot); }
+.gold { color: var(--gold); }
+.italic { font-style: italic; }
+
+/* ======= ANIMATIONS ======= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192,57,43,0.4); }
+  50% { box-shadow: 0 0 0 16px rgba(192,57,43,0); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  94% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes borderPulse {
+  0%, 100% { border-color: var(--red); }
+  50% { border-color: var(--gold); }
+}
+
+.animate-hero { animation: fadeUp 1.2s ease forwards; }
+.animate-hero-2 { animation: fadeUp 1.2s ease 0.3s forwards; opacity: 0; }
+.animate-hero-3 { animation: fadeUp 1.2s ease 0.6s forwards; opacity: 0; }
+.animate-hero-4 { animation: fadeUp 1.2s ease 0.9s forwards; opacity: 0; }
+
+/* Intersection observer classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ======= TOP BAR ======= */
+.topbar {
+  background: var(--red);
+  text-align: center;
+  padding: 12px 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  position: relative;
+  overflow: hidden;
+}
+.topbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ======= HERO ======= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(155,27,27,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    var(--black);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+}
+
+.hero-eyebrow {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.25em;
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 24px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: inline-block;
+  padding: 6px 18px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 10vw, 108px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero h1 .line-shadow {
+  display: block;
+  font-style: italic;
+  color: var(--red-hot);
+  animation: flicker 8s infinite;
+}
+.hero h1 .line-metodo {
+  display: block;
+  color: var(--white);
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(242,237,230,0.7);
+  max-width: 620px;
+  line-height: 1.5;
+  margin: 28px auto 40px;
+}
+
+.hero-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 40px;
+}
+
+.hero-warning {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  color: var(--gray);
+  max-width: 460px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+
+/* ======= CTA BUTTON ======= */
+.btn-cta {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.14em;
+  font-size: 18px;
+  padding: 20px 52px;
+  text-decoration: none;
+  position: relative;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.3s, transform 0.2s;
+  animation: pulse-red 2.5s infinite;
+}
+.btn-cta:hover {
+  background: var(--red-hot);
+  transform: scale(1.04);
+  animation: none;
+}
+.btn-cta--gold {
+  background: var(--gold);
+  color: var(--black);
+  animation: none;
+}
+.btn-cta--gold:hover {
+  background: var(--gold-light);
+  transform: scale(1.04);
+}
+
+/* ======= SECTION STYLES ======= */
+section { padding: 100px 0; }
+
+.section-label {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.3em;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.3;
+  max-width: 120px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+/* ======= INTRO MANIFESTO ======= */
+.manifesto {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(155,27,27,0.08) 0%, transparent 70%),
+    var(--deep);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.manifesto-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 4vw, 38px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 50px;
+  color: rgba(242,237,230,0.9);
+}
+.manifesto-quote strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.manifesto-body {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.85;
+  color: rgba(242,237,230,0.75);
+  text-align: center;
+}
+.manifesto-body p + p { margin-top: 20px; }
+
+/* ======= FOR WHO ======= */
+.forwho-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: 60px;
+  background: var(--border);
+}
+.forwho-item {
+  background: var(--card);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.forwho-item:hover { background: #161616; }
+.forwho-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--red);
+  transform: scaleY(0);
+  transition: transform 0.4s ease;
+  transform-origin: bottom;
+}
+.forwho-item:hover::before { transform: scaleY(1); }
+.forwho-item .icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+  display: block;
+}
+.forwho-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+.forwho-item p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* ======= WHAT YOU'LL LEARN ======= */
+.learn {
+  background: var(--black);
+}
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 60px;
+}
+.learn-block {
+  background: var(--card);
+  padding: 32px 28px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.4s, background 0.3s;
+}
+.learn-block:hover {
+  background: #131313;
+  border-bottom-color: var(--red);
+}
+.learn-block .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: rgba(155,27,27,0.25);
+  line-height: 1;
+  margin-bottom: 10px;
+  transition: color 0.4s;
+}
+.learn-block:hover .num { color: var(--red); }
+.learn-block h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.learn-block p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* ======= DARK DIVIDER ======= */
+.dark-statement {
+  padding: 80px 0;
+  background: var(--red);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.dark-statement::before {
+  content: 'SOMBRA';
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 280px;
+  opacity: 0.06;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dark-statement p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 4vw, 40px);
+  font-weight: 600;
+  font-style: italic;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.4;
+  padding: 0 24px;
+}
+
+/* ======= STATS ======= */
+.stats {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+.stat-item {
+  background: var(--card);
+  padding: 48px 20px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.stat-item:hover { background: #161616; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-label {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+/* ======= TESTIMONIALS ======= */
+.testimonials { background: var(--black); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+}
+.testimonial-card {
+  background: var(--card);
+  padding: 36px 28px;
+  position: relative;
+  transition: background 0.3s;
+}
+.testimonial-card:hover { background: #141414; }
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  color: var(--red);
+  opacity: 0.3;
+  line-height: 1;
+}
+.stars {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(242,237,230,0.85);
+  margin-bottom: 24px;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.author-info .name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+.author-info .location {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* ======= PRICING ======= */
+.pricing {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(155,27,27,0.15) 0%, transparent 70%),
+    var(--deep);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.pricing-card {
+  max-width: 560px;
+  margin: 60px auto 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  animation: borderPulse 4s ease-in-out infinite;
+}
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  background-size: 200%;
+  animation: borderMove 3s linear infinite;
+}
+@keyframes borderMove {
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+}
+.pricing-badge {
+  position: absolute;
+  top: 20px;
+  right: -32px;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  padding: 6px 44px;
+  transform: rotate(45deg);
+}
+.pricing-inner { padding: 52px 48px; }
+.pricing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+.price-old {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--gray);
+  text-decoration: line-through;
+  text-decoration-color: var(--red-hot);
+  text-decoration-thickness: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+.price-new {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 10vw, 90px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+.price-currency {
+  font-size: 32px;
+  color: var(--gold);
+  vertical-align: super;
+  font-weight: 300;
+}
+.price-period {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 36px;
+  font-style: italic;
+}
+.price-includes {
+  list-style: none;
+  margin-bottom: 40px;
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+.price-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(242,237,230,0.8);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.price-includes li::before {
+  content: '✓';
+  color: var(--gold);
+  font-size: 13px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.guarantee-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 20px;
+  line-height: 1.6;
+}
+.guarantee-text strong { color: var(--white); }
+
+/* ======= URGENCY BAR ======= */
+.urgency-bar {
+  background: #0f0000;
+  border: 1px solid var(--red);
+  padding: 20px 28px;
+  margin: 0 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.urgency-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--red-hot);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-red 1.5s infinite;
+}
+.urgency-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(242,237,230,0.7);
+}
+.urgency-text strong { color: var(--red-hot); }
+
+/* ======= GUARANTEE ======= */
+.guarantee-section {
+  background: var(--black);
+  text-align: center;
+}
+.guarantee-box {
+  max-width: 680px;
+  margin: 48px auto 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 52px 48px;
+  position: relative;
+}
+.guarantee-seal {
+  width: 100px;
+  height: 100px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  font-family: 'Bebas Neue', sans-serif;
+  line-height: 1;
+}
+.guarantee-seal .days {
+  font-size: 36px;
+  color: var(--gold);
+}
+.guarantee-seal .label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gray);
+}
+.guarantee-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.guarantee-box p {
+  font-size: 15px;
+  color: rgba(242,237,230,0.65);
+  line-height: 1.8;
+}
+
+/* ======= FAQ ======= */
+.faq { background: var(--deep); }
+.faq-list {
+  margin-top: 60px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 28px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--white);
+}
+.faq-question span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.faq-icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--gold);
+  transition: transform 0.4s, border-color 0.3s;
+  font-style: normal;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--gold); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.4s ease;
+}
+.faq-answer p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: rgba(242,237,230,0.65);
+  padding-bottom: 28px;
+}
+.faq-item.open .faq-answer { max-height: 600px; }
+
+/* ======= FINAL CTA ======= */
+.final-cta {
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 100%, rgba(155,27,27,0.25) 0%, transparent 60%),
+    var(--black);
+  text-align: center;
+  padding: 120px 24px;
+  border-top: 1px solid var(--border);
+}
+.final-cta h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+.final-cta p {
+  font-size: 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: rgba(242,237,230,0.65);
+  max-width: 540px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+}
+.final-cta .signature {
+  margin-top: 60px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--gray);
+}
+
+/* ======= FOOTER ======= */
+footer {
+  background: #050505;
+  border-top: 1px solid var(--border);
+  padding: 36px 24px;
+  text-align: center;
+}
+footer p {
+  font-size: 12px;
+  color: #444;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+footer a { color: #555; text-decoration: none; }
+footer a:hover { color: var(--gray); }
+
+/* ======= STICKY CTA ======= */
+.sticky-cta {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+}
+.sticky-cta.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.sticky-cta a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+  padding: 14px 24px;
+  text-decoration: none;
+  box-shadow: 0 8px 40px rgba(155,27,27,0.5);
+  transition: background 0.3s;
+}
+.sticky-cta a:hover { background: var(--red-hot); }
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .forwho-grid { grid-template-columns: 1fr; }
+  .learn-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-inner { padding: 40px 28px; }
+  .guarantee-box { padding: 40px 28px; }
+  .sticky-cta { right: 16px; bottom: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  ⚠ ATENCIÓN: Esta oferta tiene precio limitado. Puede subir en cualquier momento. &nbsp;|&nbsp; ACCESO INMEDIATO TRAS LA COMPRA
+</div>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+<canvas id="fireCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
+<div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;">
+  <div class="animate-hero">
+    <div class="hero-eyebrow">Psyquium · Psicología de Poder</div>
+  </div>
+
+  <h1 class="animate-hero-2">
+    <span class="line-shadow">El Método</span>
+    <span class="line-metodo">Sombra</span>
+  </h1>
+
+  <p class="hero-sub animate-hero-3">
+    El conocimiento que llevan siglos ocultándote.<br>
+    La psicología que los poderosos no quieren que domines.
+  </p>
+
+  <div class="hero-divider animate-hero-4"></div>
+
+  <div class="hero-warning animate-hero-4">
+    ESTE NO ES UN LIBRO PARA ALMAS SENSIBLES<br>
+    NO FUE ESCRITO PARA CONSOLARTE · SINO PARA DESPROGRAMARTE
+  </div>
+
+  <div class="animate-hero-4">
+    <a href="https://pay.hotmart.com/H101125610B" class="btn-cta">
+      QUIERO ACCEDER AHORA →
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="container">
+    <p class="manifesto-quote reveal">
+      Durante toda tu vida te enseñaron a ser <strong>dócil, empático, obediente.</strong><br>
+      Te convencieron de que el sacrificio era virtud.<br>
+      Pero en el mundo real, esas ideas <strong>no te protegen. Te exponen.</strong>
+    </p>
+    <div class="manifesto-body reveal">
+      <p>La psicología oscura no es maldad. Es conocimiento. Es el mapa que los estrategas, los líderes fríos y los depredadores sociales usan cada día mientras tú sigues creyendo en la bondad universal.</p>
+      <p>El Método Sombra no te enseñará a ser una buena persona. <strong style="color: var(--white);">Te enseñará a ser una persona efectiva.</strong></p>
+      <p style="color: var(--gold-light); font-family: 'Cormorant Garamond'; font-style: italic; font-size: 18px; margin-top: 30px;">No te harás más simpático. Te harás más libre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section style="background: var(--black); border-bottom: 1px solid var(--border);">
+  <div class="container--wide">
+    <div class="container">
+      <div class="section-label reveal">Para quién es esto</div>
+      <h2 class="section-title reveal">¿Te reconoces<br><em style="color: var(--red-hot);">en alguna de estas situaciones?</em></h2>
+    </div>
+    <div class="forwho-grid reveal">
+      <div class="forwho-item">
+        <span class="icon">🎭</span>
+        <h3>Sientes que los demás te manipulan y no sabes cómo detenerlo</h3>
+        <p>Siempre acabas cediendo. Siempre eres tú quien da más. Y cuando pones límites, te hacen sentir culpable por ello.</p>
+      </div>
+      <div class="forwho-item">
+        <span class="icon">🔥</span>
+        <h3>Quieres entender cómo funciona realmente el poder y la influencia</h3>
+        <p>No los juegos de superficie. El mecanismo profundo. Cómo se construye autoridad, cómo se domina sin imponer, cómo se lidera en frío.</p>
+      </div>
+      <div class="forwho-item">
+        <span class="icon">🧠</span>
+        <h3>Intuyes que hay una psicología que nadie te enseñó en el colegio</h3>
+        <p>Que los ganadores usan reglas distintas. Que hay una capa invisible en las relaciones humanas que tú aún no ves del todo.</p>
+      </div>
+      <div class="forwho-item">
+        <span class="icon">⚔️</span>
+        <h3>Estás harto de ser el bueno de la historia mientras otros avanzan</h3>
+        <p>No quieres ser un tirano. Solo quieres dejar de actuar como si el resto del mundo no lo fuera. Quieres jugar el juego real.</p>
+      </div>
+      <div class="forwho-item">
+        <span class="icon">🪞</span>
+        <h3>Quieres conocer tu propia sombra antes de que ella te controle a ti</h3>
+        <p>Tus patrones autodestructivos, tus decisiones irracionales, esa parte tuya que actúa sin tu permiso. Es hora de enfrentarla.</p>
+      </div>
+      <div class="forwho-item">
+        <span class="icon">👁️</span>
+        <h3>Necesitas detectar narcisistas, psicópatas y depredadores sociales</h3>
+        <p>Están en todas partes. En el trabajo, en las relaciones, en la familia. Y la única defensa real es conocerlos mejor de lo que ellos se conocen a sí mismos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU LEARN -->
+<section class="learn">
+  <div class="container">
+    <div class="section-label reveal">Lo que dominarás</div>
+    <h2 class="section-title reveal">4 bloques.<br><em style="color: var(--gold);">Un único resultado:</em><br>Poder real.</h2>
+    <div class="learn-grid reveal">
+      <div class="learn-block">
+        <div class="num">01</div>
+        <h3>La Sombra y la Psicología Oscura</h3>
+        <p>Descubre el mapa oculto de la mente humana. La sombra de Jung, cómo funciona la manipulación, las armas de persuasión, los juegos de poder, la seducción y el control mental.</p>
+      </div>
+      <div class="learn-block">
+        <div class="num">02</div>
+        <h3>Los Perfiles Oscuros</h3>
+        <p>Anatomía del narcisista, el psicópata y el maquiavélico. Aprende a reconocer a los abusadores y depredadores sociales antes de que te destruyan. Y aprende a defenderte.</p>
+      </div>
+      <div class="learn-block">
+        <div class="num">03</div>
+        <h3>Técnicas de Manipulación y Persuasión</h3>
+        <p>Las herramientas que usan los que dominan. Persuasión, coerción, cómo detectar al manipulador en acción y cómo ejercer influencia de forma invisible y calculada.</p>
+      </div>
+      <div class="learn-block">
+        <div class="num">04</div>
+        <h3>Liderazgo, Dominio e Inteligencia Fría</h3>
+        <p>Liderazgo de las sombras. Inteligencia estratégica. Psicología de la dominación. El nivel más alto: ser imposible de ignorar incluso en la ausencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DARK STATEMENT -->
+<div class="dark-statement">
+  <p class="reveal">"Dominar o ser dominado. No hay neutralidad. La única salida honorable es la lucidez."</p>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container--wide">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">+2.400</div>
+        <div class="stat-label">Lectores que despertaron</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">21</div>
+        <div class="stat-label">Capítulos de psicología real</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Valoración media verificada</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garantía de devolución</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label reveal">Lo que dicen los que ya lo leyeron</div>
+    <h2 class="section-title reveal">Ellos ya dejaron<br><em style="color: var(--red-hot);">de ser ingenuos.</em></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Llevaba años sintiéndome manipulado en el trabajo sin saber exactamente cómo. Tras leer El Método Sombra, empecé a ver patrones que antes eran invisibles. No exagero al decir que cambió la forma en que me relaciono con el mundo."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div class="author-info">
+            <div class="name">Alejandro M.</div>
+            <div class="location">Madrid, España</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Pensaba que la psicología oscura era algo para películas. Este libro te demuestra que está en cada reunión de trabajo, en cada relación y en cada negociación. El capítulo sobre el narcisismo solo ya vale lo que cuesta. Es brutal."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CR</div>
+          <div class="author-info">
+            <div class="name">Carlos R.</div>
+            <div class="location">Buenos Aires, Argentina</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-4">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Compré esto con escepticismo. Terminé el primer bloque en una noche. La forma en que explica la sombra de Jung y cómo integrarla como herramienta de poder es algo que no había visto explicado así en ningún lado. Directo, sin filtros, devastadoramente útil."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DV</div>
+          <div class="author-info">
+            <div class="name">Daniel V.</div>
+            <div class="location">Ciudad de México</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Lo que más me impactó fue el bloque de liderazgo. Nunca nadie me había explicado que el poder se preserva retirándolo, no ejerciéndolo. Esa sola idea transformó mis dinámicas en el equipo que gestiono."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PG</div>
+          <div class="author-info">
+            <div class="name">Pablo G.</div>
+            <div class="location">Bogotá, Colombia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Estaba en una relación con alguien que encajaba perfectamente con el perfil del narcisista descrito en el libro. No exagero: este libro me dio el vocabulario y la claridad para salir de ahí. Un antes y un después absoluto en mi vida."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LF</div>
+          <div class="author-info">
+            <div class="name">Luis F.</div>
+            <div class="location">Santiago, Chile</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-4">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Mi padre siempre decía que el mundo pertenece a los que entienden cómo funciona realmente. No encontré ese manual en la universidad, no lo encontré en los libros de autoayuda. Lo encontré aquí. Lectura obligatoria para cualquier hombre que quiera avanzar."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RH</div>
+          <div class="author-info">
+            <div class="name">Roberto H.</div>
+            <div class="location">Valencia, España</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="comprar">
+  <div class="container">
+    <div class="section-label reveal" style="justify-content: center; text-align: center; display: flex;">Oferta especial · Tiempo limitado</div>
+    <h2 class="section-title reveal" style="text-align: center;">Obtén acceso<br><em style="color: var(--gold);">inmediato ahora.</em></h2>
+    <div class="pricing-card reveal">
+      <div class="pricing-badge">OFERTA</div>
+      <div class="pricing-inner">
+        <div class="pricing-title">El Método Sombra — Acceso completo</div>
+        
+        <div class="urgency-bar">
+          <div class="urgency-dot"></div>
+          <div class="urgency-text"><strong>Precio de lanzamiento activo.</strong> Cuando se acaben los primeros 500 accesos, el precio volverá a su precio original. No hay segunda oportunidad.</div>
+        </div>
+
+        <span class="price-old">€97</span>
+        <span class="price-new"><span class="price-currency">€</span>19</span>
+        <p class="price-period">Pago único · Acceso de por vida · Sin suscripción</p>
+
+        <ul class="price-includes">
+          <li>Ebook completo — El Método Sombra (21 capítulos)</li>
+          <li>Bloque 1: Psicología Oscura y la Sombra</li>
+          <li>Bloque 2: Narcisismo, Psicopatía y Perfiles Oscuros</li>
+          <li>Bloque 3: Manipulación, Persuasión y Detección</li>
+          <li>Bloque 4: Liderazgo, Dominio e Inteligencia Fría</li>
+          <li>Descarga inmediata en PDF — Léelo hoy mismo</li>
+          <li>Garantía total de devolución 7 días</li>
+        </ul>
+
+        <a href="https://pay.hotmart.com/H101125610B" class="btn-cta btn-cta--gold" style="display: block; text-align: center; width: 100%; clip-path: none; font-size: 20px; padding: 22px;">
+          ACCEDER POR SOLO €19 AHORA →
+        </a>
+
+        <p class="guarantee-text" style="margin-top: 20px;">
+          <strong>🔒 Pago 100% seguro mediante Hotmart.</strong><br>
+          Tarjeta, PayPal, Pix y más. Acceso inmediato al finalizar la compra.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+  <div class="container">
+    <div class="section-label reveal" style="justify-content: center;">Sin riesgo</div>
+    <h2 class="section-title reveal" style="text-align: center;">Garantía total<br><em style="color: var(--gold);">o te devolvemos el dinero.</em></h2>
+    <div class="guarantee-box reveal">
+      <div class="guarantee-seal">
+        <span class="days">7</span>
+        <span class="label">DÍAS</span>
+        <span class="label">GARANTÍA</span>
+      </div>
+      <h3>Sin preguntas. Sin burocracia.</h3>
+      <p>Si en los próximos 7 días decides que El Método Sombra no fue lo que esperabas, te devolvemos el 100% de tu dinero. Sin condiciones, sin formularios imposibles, sin argumentos. Una sola razón: porque si pagas por conocimiento, mereces o el conocimiento o tu dinero de vuelta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label reveal">Preguntas frecuentes</div>
+    <h2 class="section-title reveal">Todo lo que<br><em style="color: var(--red-hot);">necesitas saber.</em></h2>
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Qué es exactamente El Método Sombra?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>El Método Sombra es un ebook de psicología oscura y poder estructurado en 4 bloques y 21 capítulos. Cubre desde la psicología de la sombra de Jung hasta técnicas avanzadas de manipulación, detección de perfiles narcisistas y psicopáticos, persuasión, y psicología del liderazgo y la dominación. No es autoayuda. Es conocimiento estratégico de alto nivel.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Cuándo y cómo recibo el ebook después de pagar?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>El acceso es completamente inmediato. En cuanto finalizas la compra a través de Hotmart, recibes el enlace de descarga directamente en tu email. El ebook está en formato PDF y puedes leerlo en cualquier dispositivo: ordenador, tablet o móvil, desde el primer segundo.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Es esto legal y ético?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>Totalmente. El Método Sombra es un texto de psicología aplicada basado en investigación real sobre conducta humana, perfiles psicológicos y dinámicas de poder. Nada en él instruye a dañar a nadie. Al contrario: uno de sus bloques completos está dedicado a la defensa contra la oscuridad. Conocer las reglas del juego no te convierte en criminal. Te convierte en lúcido.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Para qué nivel está pensado? ¿Necesito conocimientos previos?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>No necesitas ningún conocimiento previo. El Método Sombra está escrito para cualquiera que quiera entender la psicología real del poder. Sin jerga académica, sin rodeos. Si has leído algo de Maquiavelo, Nietzsche o las 48 Leyes del Poder, lo disfrutarás aún más. Pero es perfectamente accesible si es tu primera incursión en este mundo.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Y si no me convence? ¿Puedo pedir el reembolso?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>Sí. Tienes 7 días de garantía total sin preguntas. Si dentro de ese plazo decides que no es para ti, contacta con soporte de Hotmart y te devuelven el 100% de lo pagado. Sin complicaciones. El riesgo es completamente nuestro, no tuyo.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Cuánto dura la oferta de €27?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>La oferta de lanzamiento está activa mientras dure el cupo inicial. No hay fecha fija, pero una vez se agote ese límite, el precio vuelve a €97. No es un truco de marketing: simplemente cuando el canal crezca y la demanda aumente, el precio reflejará ese valor. Si estás leyendo esto y el precio sigue en €27, actúa ahora.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>¿Es diferente a otros libros de psicología oscura o poder?</span>
+          <em class="faq-icon">+</em>
+        </button>
+        <div class="faq-answer"><p>La mayoría de los libros del género son o demasiado académicos y distantes, o demasiado superficiales y motivacionales. El Método Sombra no pretende darte palmaditas en el hombro ni hablarte desde un podio teórico. Es directo, denso, sin moralismo innecesario. Está escrito para el hombre que quiere resultados, no para el que quiere sentirse buena persona leyendo.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <h2 class="reveal">
+      El mundo no espera<br>
+      <em style="color: var(--red-hot);">a los que dudan.</em>
+    </h2>
+    <p class="reveal">
+      En este momento, mientras lees esto, hay personas que ya han integrado su sombra, que ya entienden el juego y que lo están jugando. La pregunta no es si quieres aprender. La pregunta es cuánto tiempo más puedes permitirte no hacerlo.
+    </p>
+    <div class="reveal">
+      <a href="https://pay.hotmart.com/H101125610B" class="btn-cta" style="font-size: 20px; padding: 22px 60px;">
+        ACCEDER A EL MÉTODO SOMBRA →
+      </a>
+    </div>
+    <p class="signature reveal">
+      "Bienvenido al principio del fin de tu ingenuidad."<br>
+      — El Método Sombra
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    © 2025 Psyquium · El Método Sombra<br>
+    Todos los derechos reservados.<br>
+    <a href="https://pay.hotmart.com/H101125610B">Comprar</a> · Este producto se vende a través de la plataforma Hotmart.<br>
+    El contenido de este ebook es de carácter educativo e informativo.
+  </p>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://pay.hotmart.com/H101125610B">
+    <span>🔥</span> ACCEDER POR €19 →
+  </a>
+</div>
+
+<script>
+// Intersection Observer for reveal animations
+const observerOptions = {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+};
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Sticky CTA
+const stickyCta = document.getElementById('stickyCta');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 500) {
+    stickyCta.classList.add('visible');
+  } else {
+    stickyCta.classList.remove('visible');
+  }
+});
+
+// Animate stat numbers on scroll
+const statNums = document.querySelectorAll('.stat-num');
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animation = 'countUp 0.6s ease forwards';
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statObserver.observe(el));
+</script>
+
+<script>
+// ============================================================
+//  FIRE PARTICLE SYSTEM — Hero canvas + scroll burn effect
+// ============================================================
+(function() {
+  const canvas = document.getElementById('fireCanvas');
+  const ctx = canvas.getContext('2d');
+  const hero = document.getElementById('heroSection');
+
+  let W, H;
+  let particles = [];
+  let scrollIntensity = 0; // 0 to 1 based on scroll
+  let animFrame;
+
+  function resize() {
+    W = canvas.width  = hero.offsetWidth;
+    H = canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // ---- Particle class ----
+  class Spark {
+    constructor(opts) {
+      this.reset(opts);
+    }
+    reset(opts = {}) {
+      // Base: rise from bottom edges + centre
+      const edgeMode = opts.edgeMode || false;
+      if (edgeMode) {
+        // Scroll burn: spread across full bottom edge
+        this.x = Math.random() * W;
+        this.y = H + Math.random() * 20;
+      } else {
+        // Hero ambient: cluster near title centre
+        const cx = W / 2;
+        this.x = cx + (Math.random() - 0.5) * W * 0.9;
+        this.y = H * 0.72 + Math.random() * H * 0.28;
+      }
+      this.size   = Math.random() * 3 + 1.2;
+      this.speedY = -(Math.random() * 2.5 + 1.0);
+      this.speedX = (Math.random() - 0.5) * 1.2;
+      this.life   = 0;
+      this.maxLife = Math.random() * 90 + 50;
+      // Colour: coal → deep orange → bright yellow tip
+      this.hue    = Math.random() * 30 + 10; // 10–40
+      this.edgeMode = edgeMode;
+      this.wobble = (Math.random() - 0.5) * 0.04;
+    }
+    update() {
+      this.life++;
+      this.speedX += this.wobble;
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.speedY -= 0.012; // accelerate upward
+      this.size  *= 0.988;
+    }
+    draw() {
+      const progress = this.life / this.maxLife;
+      // Alpha: fade in quickly, hold, fade out
+      let alpha;
+      if (progress < 0.15) {
+        alpha = progress / 0.15;
+      } else if (progress < 0.7) {
+        alpha = 1;
+      } else {
+        alpha = 1 - (progress - 0.7) / 0.3;
+      }
+      alpha = Math.max(0, alpha);
+
+      // Colour shift: dark red → orange → yellow as it rises
+      const sat  = 90 + progress * 10;
+      const lum  = 40 + progress * 45;
+      const hue  = this.hue + progress * 28;
+
+      const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.5);
+      grad.addColorStop(0,   `hsla(${hue + 20}, ${sat}%, ${lum + 20}%, ${alpha})`);
+      grad.addColorStop(0.4, `hsla(${hue},      ${sat}%, ${lum}%,      ${alpha * 0.85})`);
+      grad.addColorStop(1,   `hsla(${hue - 10}, 80%,     20%,          0)`);
+
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+    isDead() {
+      return this.life >= this.maxLife || this.size < 0.3;
+    }
+  }
+
+  // ---- Ember / micro-spark ----
+  class Ember {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = H + 5;
+      this.r = Math.random() * 1.5 + 0.5;
+      this.vx = (Math.random() - 0.5) * 1.5;
+      this.vy = -(Math.random() * 3 + 2);
+      this.life = 0;
+      this.maxLife = Math.random() * 60 + 30;
+      this.brightness = Math.random() * 40 + 60;
+    }
+    update() {
+      this.life++;
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy -= 0.05;
+      this.vx += (Math.random() - 0.5) * 0.2;
+    }
+    draw() {
+      const p = this.life / this.maxLife;
+      const alpha = p < 0.5 ? p / 0.5 : 1 - (p - 0.5) / 0.5;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(40, 100%, ${this.brightness}%, ${alpha * 0.9})`;
+      ctx.fill();
+    }
+    isDead() { return this.life >= this.maxLife; }
+  }
+
+  let embers = [];
+
+  // ---- Scroll listener ----
+  window.addEventListener('scroll', () => {
+    const heroH  = hero.offsetHeight;
+    const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+    const scrolled = window.scrollY - heroTop;
+    scrollIntensity = Math.min(1, Math.max(0, scrolled / (heroH * 0.7)));
+  });
+
+  // ---- Spawn ----
+  function spawnParticles() {
+    // Ambient base sparks (always a few)
+    const baseCount = 2;
+    for (let i = 0; i < baseCount; i++) {
+      particles.push(new Spark({ edgeMode: false }));
+    }
+
+    // Extra scroll-driven bottom-edge burn
+    const scrollCount = Math.floor(scrollIntensity * 18);
+    for (let i = 0; i < scrollCount; i++) {
+      particles.push(new Spark({ edgeMode: true }));
+    }
+
+    // Embers on heavy scroll
+    if (scrollIntensity > 0.3 && Math.random() < scrollIntensity * 0.4) {
+      embers.push(new Ember());
+    }
+
+    // Cap
+    if (particles.length > 320) particles.splice(0, particles.length - 320);
+    if (embers.length > 80)     embers.splice(0, embers.length - 80);
+  }
+
+  // ---- Draw bottom fire glow ----
+  function drawBaseGlow() {
+    if (scrollIntensity < 0.02) return;
+    const grad = ctx.createLinearGradient(0, H * 0.55, 0, H);
+    grad.addColorStop(0,   'rgba(0,0,0,0)');
+    grad.addColorStop(0.6, `rgba(120,20,0,${scrollIntensity * 0.25})`);
+    grad.addColorStop(1,   `rgba(200,60,0,${scrollIntensity * 0.55})`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, H * 0.55, W, H * 0.45);
+  }
+
+  // ---- Render loop ----
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+
+    spawnParticles();
+    drawBaseGlow();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    particles.forEach(p => { p.update(); p.draw(); });
+    embers.forEach(e => { e.update(); e.draw(); });
+    ctx.restore();
+
+    particles = particles.filter(p => !p.isDead());
+    embers    = embers.filter(e => !e.isDead());
+
+    animFrame = requestAnimationFrame(loop);
+  }
+
+  loop();
+})();
+</script>
+
+</body>
+</html>
